@@ -368,3 +368,9 @@ poisoned, crash and timeout paths. `.github/workflows/ci.yml` runs the suite on 
 ## License
 
 MIT - see [LICENSE](LICENSE). Security policy: [SECURITY.md](SECURITY.md).
+
+
+## Related tools
+
+- [AgentArena](https://github.com/yashyadav14alt-ops/agentarena) ? deterministic red-team simulation for AI agent / MCP tool setups (playbooks, SARIF, auto-remediation, live harness).
+- [AuthRage](https://github.com/yashyadav14alt-ops/authrage) ? authorized API access-control testing CLI (IDOR/BOLA/BFLA), safe-by-default replay.
