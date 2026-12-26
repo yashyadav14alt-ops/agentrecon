@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "demo-poisoned": {
+      "command": "python",
+      "args": ["examples/fake_mcp_server.py", "--mode", "poisoned"]
+    }
+  }
+}

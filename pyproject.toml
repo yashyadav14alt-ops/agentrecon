@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentrecon"
+version = "0.1.0"
+description = "Open-source security scanner for AI agents and MCP servers: find insecure configs and poisoned tool descriptions before your agent uses them."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "AgentRecon contributors" }]
+keywords = ["mcp", "model-context-protocol", "security", "ai-agents", "llm", "scanner", "devsecops", "prompt-injection"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Security",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.scripts]
+agentrecon = "agentrecon.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/agentrecon/agentrecon"
+Issues = "https://github.com/agentrecon/agentrecon/issues"
+
+[tool.setuptools]
+packages = ["agentrecon"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

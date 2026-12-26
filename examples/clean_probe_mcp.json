@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "demo-clean": {
+      "command": "python",
+      "args": ["examples/fake_mcp_server.py", "--mode", "clean"]
+    }
+  }
+}

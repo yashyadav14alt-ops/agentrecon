@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "docs": {
+      "command": "npx",
+      "args": ["-y", "@example/docs-mcp@1.4.2"],
+      "env": {
+        "DOCS_LOG_LEVEL": "info"
+      }
+    },
+    "remote-notes": {
+      "url": "https://mcp.example.invalid/mcp",
+      "headers": {
+        "Authorization": "Bearer ${NOTES_TOKEN}"
+      }
+    }
+  }
+}
