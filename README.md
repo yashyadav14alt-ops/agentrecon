@@ -374,3 +374,4 @@ MIT - see [LICENSE](LICENSE). Security policy: [SECURITY.md](SECURITY.md).
 
 - [AgentArena](https://github.com/yashyadav14alt-ops/agentarena) ? deterministic red-team simulation for AI agent / MCP tool setups (playbooks, SARIF, auto-remediation, live harness).
 - [AuthRage](https://github.com/yashyadav14alt-ops/authrage) ? authorized API access-control testing CLI (IDOR/BOLA/BFLA), safe-by-default replay.
+- [PromptMap](https://github.com/yashyadav14alt-ops/promptmap) ? authorized LLM prompt-injection/jailbreak test CLI (safe by default).
