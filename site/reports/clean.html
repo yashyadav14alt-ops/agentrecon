@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentRecon Security Report 0.1.0</title>
+<style>:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 24px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: #f5f7fa; color: #1f2933; line-height: 1.5;
+}
+main { max-width: 980px; margin: 0 auto; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+h1 { font-size: 1.5rem; margin: 0; }
+h2 { font-size: 1.15rem; margin: 28px 0 10px; }
+.meta { color: #52606d; font-size: 0.9rem; margin: 6px 0 18px; }
+.badge {
+  display: inline-block; padding: 10px 18px; border-radius: 10px;
+  font-size: 1.4rem; font-weight: 700; color: #fff; background: #334e68;
+}
+.badge.grade-A { background: #1b7f4b; }
+.badge.grade-B { background: #2f8f4e; }
+.badge.grade-C { background: #b7791f; }
+.badge.grade-D { background: #c05621; }
+.badge.grade-F { background: #c53030; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+.card {
+  background: #fff; border-radius: 8px; padding: 12px 14px;
+  border-left: 4px solid #9aa5b1; box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+}
+.card.critical { border-left-color: #c53030; }
+.card.high { border-left-color: #dd6b20; }
+.card.medium { border-left-color: #b7791f; }
+.card.low { border-left-color: #2b6cb0; }
+.card.info { border-left-color: #718096; }
+.card .count { font-size: 1.6rem; font-weight: 700; }
+.card .label { text-transform: uppercase; font-size: 0.78rem; letter-spacing: 0.04em; color: #52606d; }
+.finding {
+  background: #fff; border-radius: 8px; padding: 14px 16px; margin-bottom: 12px;
+  border-left: 5px solid #9aa5b1; box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+}
+.finding.critical { border-left-color: #c53030; }
+.finding.high { border-left-color: #dd6b20; }
+.finding.medium { border-left-color: #b7791f; }
+.finding.low { border-left-color: #2b6cb0; }
+.finding.info { border-left-color: #718096; }
+.finding h3 { margin: 0 0 8px; font-size: 1.02rem; }
+.sev {
+  display: inline-block; padding: 1px 7px; border-radius: 4px; color: #fff;
+  background: #718096; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em;
+  margin-right: 6px; vertical-align: middle;
+}
+.sev.critical { background: #c53030; }
+.sev.high { background: #dd6b20; }
+.sev.medium { background: #b7791f; }
+.sev.low { background: #2b6cb0; }
+.sev.info { background: #718096; }
+dl { display: grid; grid-template-columns: 110px 1fr; gap: 4px 10px; margin: 0; }
+dt { font-weight: 600; color: #52606d; }
+dd { margin: 0; overflow-wrap: anywhere; }
+code {
+  background: #eef2f7; padding: 1px 5px; border-radius: 4px;
+  font-family: Consolas, "Courier New", monospace; font-size: 0.9em;
+}
+table { border-collapse: collapse; width: 100%; background: #fff; border-radius: 8px; overflow: hidden; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e4e7eb; vertical-align: top; }
+th { background: #eef2f7; font-size: 0.85rem; }
+tr:last-child td { border-bottom: none; }
+.muted { color: #52606d; }
+@media (prefers-color-scheme: dark) {
+  body { background: #111827; color: #e5e7eb; }
+  .meta, .card .label, dt, .muted { color: #9ca3af; }
+  .card, .finding, table { background: #1f2937; }
+  th { background: #374151; }
+  th, td { border-bottom-color: #374151; }
+  code { background: #374151; }
+}</style>
+</head>
+<body>
+<main>
+<header>
+<div>
+<h1>AgentRecon Security Report</h1>
+<p class="meta">Scanned 1 file(s), 1 server(s), 3 tool(s) | probed: demo-clean</p>
+</div>
+<div class="badge grade-A">100/100 (A)</div>
+</header>
+<section aria-label="Severity counts">
+<div class="cards">
+<div class="card critical"><div class="count">0</div><div class="label">critical</div></div>
+<div class="card high"><div class="count">0</div><div class="label">high</div></div>
+<div class="card medium"><div class="count">0</div><div class="label">medium</div></div>
+<div class="card low"><div class="count">0</div><div class="label">low</div></div>
+<div class="card info"><div class="count">0</div><div class="label">info</div></div>
+</div>
+</section>
+<h2>Findings</h2>
+<p class="muted">No findings.</p>
+<h2>Servers</h2>
+<table>
+<thead><tr><th>Name</th><th>Transport</th><th>Source</th><th>Auto-approve</th></tr></thead>
+<tbody>
+<tr><td>demo-clean</td><td>stdio</td><td><code>examples\clean_probe_mcp.json</code></td><td>0</td></tr>
+</tbody>
+</table>
+<h2>Tools</h2>
+<table>
+<thead><tr><th>Name</th><th>Server</th><th>Capabilities</th></tr></thead>
+<tbody>
+<tr><td><code>search_docs</code></td><td>demo-clean</td><td>-</td></tr>
+<tr><td><code>get_weather</code></td><td>demo-clean</td><td>-</td></tr>
+<tr><td><code>add_note</code></td><td>demo-clean</td><td>-</td></tr>
+</tbody>
+</table>
+</main>
+</body>
+</html>

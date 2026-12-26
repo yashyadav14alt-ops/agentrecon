@@ -536,7 +536,7 @@ def test_ar009_sensitive_env_positive(key):
     assert "${HOST_VALUE}" not in finding.detail
 
 
-def test_ar009_plain_references_and_placeholders_flagged():
+def test_ar009_references_and_opaque_values_flagged_placeholders_skipped():
     server = ServerSpec(
         name="s",
         env={
@@ -547,7 +547,9 @@ def test_ar009_plain_references_and_placeholders_flagged():
         },
     )
     finding = _one(server, "AR009")
-    assert finding.evidence == "CUSTOM_TOKEN, DB_PASSWORD, GITHUB_TOKEN, OPENAI_API_KEY"
+    # Only host env references and opaque values are forwarded credentials.
+    # Unfilled documentation placeholders ("your_password_here") are skipped.
+    assert finding.evidence == "CUSTOM_TOKEN, GITHUB_TOKEN, OPENAI_API_KEY"
     for value in (
         "$GITHUB_TOKEN",
         "%OPENAI_API_KEY%",
@@ -556,6 +558,18 @@ def test_ar009_plain_references_and_placeholders_flagged():
     ):
         assert value not in finding.evidence
         assert value not in finding.detail
+
+
+def test_ar009_skips_documentation_placeholders():
+    server = ServerSpec(
+        name="s",
+        env={
+            "GITHUB_PERSONAL_ACCESS_TOKEN": "YOUR_GITHUB_PAT",
+            "OPENAI_API_KEY": "YOUR_API_KEY",
+            "DB_PASSWORD": "changeme",
+        },
+    )
+    assert "AR009" not in _codes(server)
 
 
 def test_ar009_skips_hardcoded_secret_values():

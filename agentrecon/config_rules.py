@@ -776,8 +776,12 @@ def _check_sensitive_env(server: ServerSpec) -> Finding | None:
             continue
         is_reference = is_env_reference(value)
         placeholder = is_placeholder(value)
-        if looks_like_secret(value) and not is_reference and not placeholder:
+        if looks_like_secret(value):
             # AR001 reports hard-coded secrets; only flag forwarding here.
+            continue
+        if placeholder and not is_reference:
+            # Unfilled docs placeholders such as "YOUR_GITHUB_PAT" are not
+            # host environment variables being forwarded.
             continue
         forwarded.append(key)
     if not forwarded:

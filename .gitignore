@@ -7,6 +7,6 @@ build/
 dist/
 *.sarif
 agentrecon-report.*
-reports/
+/reports/
 .coverage
 htmlcov/
