@@ -352,6 +352,22 @@ The test suite has no network dependency and currently has **926 tests**. Probe 
 poisoned, crash and timeout paths. `.github/workflows/ci.yml` runs the suite on Python
 3.10, 3.11 and 3.12 and self-checks the example configs.
 
+
+## Free vs Pro
+
+| | Free (MIT) | Pro (Insane) |
+|---|---|---|
+| Local MCP/agent config scanning | Yes | Yes |
+| Secrets/permission/tool-poisoning rules | Yes | Yes |
+| Console/JSON/Markdown/HTML/SARIF reports | Yes | Yes |
+| CI-friendly exit codes | Yes | Yes |
+| Org policy engine + custom rules | - | Yes |
+| Continuous monitoring / PR bot | - | Yes |
+| Auto-remediation PRs | - | Yes |
+| Team dashboard & audit history | - | Yes |
+| Hosted managed scans | - | Yes |
+
+**Free CLI stays free (MIT).** Pro is the "insane" tier for teams shipping MCP/agent systems ? contact: yashyadav14alt-ops@users.noreply.github.com.
 ## Limitations and roadmap
 
 - Static checks are heuristics; obfuscated payloads and non-English lures can evade them.
